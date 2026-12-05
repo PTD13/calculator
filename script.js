@@ -77,14 +77,9 @@ operatorButtons.forEach(button => {
             justCalculated = false;
         }
         if (operator !== "" && secondNumber !== "") {
-            const result = operate(
-                operator,
-                Number(firstNumber),
-                Number(secondNumber)
-            );
-            display.textContent = result;
-            firstNumber = String(result);
-            secondNumber = "";
+            if (!calculate()) {
+                return;
+            }
         }
         operator = button.textContent;
     });
@@ -92,22 +87,81 @@ operatorButtons.forEach(button => {
 
 const equals = document.querySelector("#equals");
 equals.addEventListener("click", () => {
-    const result = operate(
+    if (!calculate()) {
+        return;
+    }
+    operator = "";
+    justCalculated = true;
+});
+
+function calculate() {
+    if (firstNumber === "" || secondNumber === "" || operator === "") {
+        return false;
+    }
+
+    let result = operate(
         operator,
         Number(firstNumber),
         Number(secondNumber)
     );
+
     if (typeof result === "string") {
         display.textContent = result;
         firstNumber = "";
         operator = "";
         secondNumber = "";
         justCalculated = true;
-        return;
+        return false;
     }
+
+    result = Number(result.toFixed(10));
     display.textContent = result;
     firstNumber = String(result);
     secondNumber = "";
-    operator = "";
-    justCalculated = true;
+    return true;
+}
+
+const point = document.querySelector("#point");
+
+point.addEventListener("click", () => {
+    if (justCalculated) {
+        firstNumber = "";
+        operator = "";
+        secondNumber = "";
+        justCalculated = false;
+    }
+
+    if (operator === "") {
+        if (firstNumber.includes(".")) {
+            return;
+        }
+
+        firstNumber = firstNumber === "" ? "0." : firstNumber + ".";
+        display.textContent = firstNumber;
+    } else {
+        if (secondNumber.includes(".")) {
+            return;
+        }
+
+        if (secondNumber === "") {
+            secondNumber = "0.";
+        } else {
+            secondNumber += ".";
+        }
+
+        display.textContent = secondNumber;
+    }
+});
+
+const backspace = document.querySelector("#backspace");
+backspace.addEventListener("click", () => {
+    if (!justCalculated) {
+        if (operator === "") {
+            firstNumber = firstNumber.slice(0, -1);
+            display.textContent = firstNumber;
+        } else {
+            secondNumber = secondNumber.slice(0, -1);
+            display.textContent = secondNumber;
+        }
+    }
 });
