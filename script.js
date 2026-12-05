@@ -204,3 +204,55 @@ backspace.addEventListener("click", () => {
         display.textContent = secondNumber;
     }
 });
+
+
+
+document.addEventListener("keydown", (event) => {
+    const key = event.key;
+
+    // Prevent default browser behavior for calculator keys
+    if (
+        /^[0-9]$/.test(key) ||
+        ["+", "-", "*", "/", "=", "Enter", "Backspace", "Escape", "."].includes(key)
+    ) {
+        event.preventDefault();
+    }
+
+    // Number keys
+    if (/^[0-9]$/.test(key)) {
+        const button = [...numButtons].find(
+            button => button.textContent === key
+        );
+
+        button?.click();
+    }
+
+    // Operator keys
+    if (["+", "-", "*", "/"].includes(key)) {
+        const button = [...operatorButtons].find(
+            button => button.textContent === key
+        );
+
+        button?.click();
+    }
+
+    // Equals: Enter or =
+    if (key === "Enter" || key === "=") {
+        equals.click();
+    }
+
+    // Clear: Escape
+    if (key === "Escape") {
+        clear.click();
+    }
+
+    // Backspace
+    if (key === "Backspace") {
+        backspace.click();
+    }
+
+    // Decimal point
+    if (key === ".") {
+        point.click();
+    }
+});
