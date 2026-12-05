@@ -8,18 +8,21 @@ body {
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
 }
 
 .container {
-    margin-top: 60px;
     padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 10px;
     width: 320px;
-    border-radius: 12px;
-    border: 2px solid black;
+    background-color: #1f2937;
+    border-radius: 16px;
+    border: 1px solid #111827;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
 .container div {
@@ -30,20 +33,71 @@ body {
 button {
     flex: 1;
     height: 55px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
+    border-radius: 8px;
+    border: none;
     cursor: pointer;
     font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    background-color: #f3f4f6;
+    transition: background-color 0.15s, transform 0.1s;
 }
 
-#display {
-    flex: 1;
-    min-height: 55px;
+button:hover {
+    background-color: #dbe1e8;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.operator {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.operator:hover {
+    background-color: #bfdbfe;
+}
+
+#equals {
+    background-color: #2563eb;
+    color: white;
+}
+
+#equals:hover {
+    background-color: #1d4ed8;
+}
+
+#clear-btn {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+#clear-btn:hover {
+    background-color: #fecaca;
+}
+
+
+#backspace {
     background-color: #e5e7eb;
-    border-radius: 6px;
-    padding: 10px;
+    color: #374151;
+}
+
+
+#display {
+    min-height: 75px;
+    width: 100%;
+    background-color: #f9fafb;
+    color: #111827;
+    border-radius: 8px;
+    padding: 12px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     font-size: 30px;
+    font-weight: 600;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    text-align: right;
 }
