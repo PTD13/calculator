@@ -28,6 +28,9 @@ function operate(operator, firstNum, secondNum) {
         case "*":
             return multiply(firstNum, secondNum);
         case "/":
+            if (secondNum === 0) {
+                return "can't divide by zero"
+            }
             return divide(firstNum, secondNum);
         default:
             console.log("Wrong operator");
@@ -73,7 +76,16 @@ operatorButtons.forEach(button => {
         if (justCalculated) {
             justCalculated = false;
         }
-        
+        if (operator !== "" && secondNumber !== "") {
+            const result = operate(
+                operator,
+                Number(firstNumber),
+                Number(secondNumber)
+            );
+            display.textContent = result;
+            firstNumber = String(result);
+            secondNumber = "";
+        }
         operator = button.textContent;
     });
 });
@@ -85,6 +97,14 @@ equals.addEventListener("click", () => {
         Number(firstNumber),
         Number(secondNumber)
     );
+    if (typeof result === "string") {
+        display.textContent = result;
+        firstNumber = "";
+        operator = "";
+        secondNumber = "";
+        justCalculated = true;
+        return;
+    }
     display.textContent = result;
     firstNumber = String(result);
     secondNumber = "";
