@@ -63,14 +63,18 @@ clear.addEventListener("click", () => {
     firstNumber = "";
     operator = "";
     secondNumber = "";
+    justCalculated = false;
     display.textContent = "";
 });
 
 const operatorButtons = document.querySelectorAll(".operator");
 operatorButtons.forEach(button => {
     button.addEventListener("click", () => {
+        if (justCalculated) {
+            justCalculated = false;
+        }
+        
         operator = button.textContent;
-        display.textContent = "";
     });
 });
 
@@ -82,5 +86,8 @@ equals.addEventListener("click", () => {
         Number(secondNumber)
     );
     display.textContent = result;
+    firstNumber = String(result);
+    secondNumber = "";
+    operator = "";
     justCalculated = true;
 });
